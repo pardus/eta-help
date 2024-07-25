@@ -12,9 +12,10 @@ import subprocess
 
 import gi
 
+gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("GLib", "2.0")
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk, GObject
+from gi.repository import Gtk, GObject, GdkPixbuf, Gdk
 
 try:
     gi.require_version('AppIndicator3', '0.1')
@@ -52,6 +53,7 @@ class MainWindow(object):
         self.user_settings()
         self.set_autostart()
         self.init_indicator()
+        self.init_ui()
 
         self.about_dialog.set_program_name(_("ETA Help"))
         if self.about_dialog.get_titlebar() is None:
@@ -69,6 +71,13 @@ class MainWindow(object):
             self.about_dialog.set_version(version)
         except:
             pass
+
+        cssProvider = Gtk.CssProvider()
+        cssProvider.load_from_path(os.path.dirname(os.path.abspath(__file__)) + "/../data/style.css")
+        screen = Gdk.Screen.get_default()
+        styleContext = Gtk.StyleContext()
+        styleContext.add_provider_for_screen(screen, cssProvider,
+                                             Gtk.STYLE_PROVIDER_PRIORITY_USER)
 
         def sighandler(signum, frame):
             if self.about_dialog.is_visible():
@@ -89,10 +98,23 @@ class MainWindow(object):
     def define_components(self):
         self.main_window = self.GtkBuilder.get_object("ui_main_window")
         self.about_dialog = self.GtkBuilder.get_object("ui_about_dialog")
+        self.ui_banner_image = self.GtkBuilder.get_object("ui_banner_image")
+        self.ui_faq_image = self.GtkBuilder.get_object("ui_faq_image")
+        self.ui_docs_image = self.GtkBuilder.get_object("ui_docs_image")
+        self.ui_learn_image = self.GtkBuilder.get_object("ui_learn_image")
 
     def define_variables(self):
         pass
 
+    def init_ui(self):
+        self.ui_banner_image.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(
+            os.path.dirname(os.path.abspath(__file__)) + "/../data/etap-banner.png", 750, 100, False))
+        self.ui_faq_image.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(
+            os.path.dirname(os.path.abspath(__file__)) + "/../data/faq.png", 233, 213, False))
+        self.ui_docs_image.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(
+            os.path.dirname(os.path.abspath(__file__)) + "/../data/docs.png", 233, 213, False))
+        self.ui_learn_image.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(
+            os.path.dirname(os.path.abspath(__file__)) + "/../data/learn.png", 233, 213, False))
     def user_settings(self):
         self.UserSettings = UserSettings()
         self.UserSettings.createDefaultConfig()
