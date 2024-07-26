@@ -10,12 +10,14 @@ import os
 import signal
 import subprocess
 
+import distro
 import gi
+from PIL import Image
 
 gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("GLib", "2.0")
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk, GObject, GdkPixbuf, Gdk
+from gi.repository import Gtk, GObject, GdkPixbuf, Gdk, Pango, GLib
 
 try:
     gi.require_version('AppIndicator3', '0.1')
@@ -26,6 +28,7 @@ except:
     from gi.repository import AyatanaAppIndicator3 as appindicator
 
 from UserSettings import UserSettings
+import utils
 
 import locale
 from locale import gettext as _
@@ -98,13 +101,34 @@ class MainWindow(object):
     def define_components(self):
         self.main_window = self.GtkBuilder.get_object("ui_main_window")
         self.about_dialog = self.GtkBuilder.get_object("ui_about_dialog")
+
+        self.ui_menuback_button = self.GtkBuilder.get_object("ui_menuback_button")
+
         self.ui_banner_image = self.GtkBuilder.get_object("ui_banner_image")
         self.ui_faq_image = self.GtkBuilder.get_object("ui_faq_image")
         self.ui_docs_image = self.GtkBuilder.get_object("ui_docs_image")
         self.ui_learn_image = self.GtkBuilder.get_object("ui_learn_image")
 
+        self.ui_main_stack = self.GtkBuilder.get_object("ui_main_stack")
+
+        self.ui_pictures_box = self.GtkBuilder.get_object("ui_pictures_box")
+        self.ui_selectpicture_button = self.GtkBuilder.get_object("ui_selectpicture_button")
+
+        self.ui_report_email_entry = self.GtkBuilder.get_object("ui_report_email_entry")
+        self.ui_distro_entry = self.GtkBuilder.get_object("ui_distro_entry")
+
+        self.ui_suggestion_radiobutton = self.GtkBuilder.get_object("ui_suggestion_radiobutton")
+        self.ui_bugreport_radiobutton = self.GtkBuilder.get_object("ui_bugreport_radiobutton")
+
     def define_variables(self):
-        pass
+        self.pictures = []
+
+        self.user_distro = ", ".join(filter(bool, (distro.name(), distro.version(), distro.codename())))
+        desktop_env = utils.get_desktop_env()
+        desktop_env_vers = utils.get_desktop_env_version(desktop_env)
+        session = utils.get_session_type()
+        self.user_desktop_env = "{} {}, {}".format(desktop_env, desktop_env_vers, session)
+        self.user_distro_full = "{}, ({})".format(self.user_distro, self.user_desktop_env)
 
     def init_ui(self):
         self.ui_banner_image.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(
@@ -115,6 +139,9 @@ class MainWindow(object):
             os.path.dirname(os.path.abspath(__file__)) + "/../data/docs.png", 233, 213, False))
         self.ui_learn_image.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(
             os.path.dirname(os.path.abspath(__file__)) + "/../data/learn.png", 233, 213, False))
+
+        self.ui_menuback_button.set_sensitive(False)
+
     def user_settings(self):
         self.UserSettings = UserSettings()
         self.UserSettings.createDefaultConfig()
@@ -148,6 +175,122 @@ class MainWindow(object):
     def set_autostart(self):
         self.UserSettings.set_autostart(self.UserSettings.config_autostart)
 
+    def add_pictures_to_ui(self, pictures):
+
+        for picture in pictures:
+
+            if len(self.pictures) >= 3:
+                break
+            try:
+                img = Image.open(picture)
+            except IsADirectoryError:
+                print("{} is a directory, so skipping for now.".format(picture))
+                utils.ErrorDialog(_("Error"), "{} is a directory, so skipping for now.".format(picture))
+                continue
+            except Exception as e:
+                print("{}".format(e))
+                utils.ErrorDialog(_("Error"), "{}".format(e))
+                continue
+
+            if (img.format == "JPEG" or img.format == "PNG") and picture not in self.pictures:
+                vert_box = Gtk.Box.new(Gtk.Orientation.VERTICAL, 5)
+                picture_image = Gtk.Image.new_from_pixbuf(
+                    GdkPixbuf.Pixbuf.new_from_file_at_scale(picture, 144, 89, False))
+
+                picture_delete_button = Gtk.Button.new_from_icon_name("edit-delete-symbolic", Gtk.IconSize.BUTTON)
+                picture_delete_button.name = picture
+                picture_delete_button.connect('clicked', self.on_picture_delete_button_clicked)
+                picture_delete_button.set_relief(Gtk.ReliefStyle.NONE)
+                picture_delete_button.props.valign = Gtk.Align.CENTER
+                picture_delete_button.props.halign = Gtk.Align.CENTER
+
+                button_box = Gtk.Box.new(Gtk.Orientation.HORIZONTAL, 3)
+                button_box.props.valign = Gtk.Align.CENTER
+                button_box.props.halign = Gtk.Align.CENTER
+                button_box.pack_start(picture_delete_button, False, True, 0)
+
+                label = Gtk.Label.new()
+                label.set_markup("<small>{}</small>".format(GLib.markup_escape_text(os.path.basename(picture), -1)))
+                label.set_ellipsize(Pango.EllipsizeMode.MIDDLE)
+                label.set_max_width_chars(17)
+
+                vert_box.pack_start(label, False, True, 0)
+                vert_box.pack_start(picture_image, False, True, 0)
+                vert_box.pack_start(button_box, False, False, 0)
+                vert_box.name = picture
+
+                self.ui_pictures_box.add(vert_box)
+                self.pictures.append(picture)
+
+        self.ui_pictures_box.show_all()
+
+        self.ui_selectpicture_button.set_visible(not len(self.pictures) == 3)
+
+    def on_picture_delete_button_clicked(self, button):
+        for row in self.ui_pictures_box:
+            if row.name == button.name:
+                self.ui_pictures_box.remove(row)
+                # removing from pictures list too
+                index = next((index for (index, picture) in enumerate(self.pictures) if picture == button.name), None)
+                self.pictures.pop(index)
+
+        self.ui_selectpicture_button.set_visible(not len(self.pictures) == 3)
+
+    def on_ui_bugreport_button_clicked(self, button):
+        if button.get_name() == "bug":
+            self.ui_main_stack.set_visible_child_name("report")
+            self.ui_bugreport_radiobutton.set_active(True)
+
+        elif button.get_name() == "suggest":
+            self.ui_main_stack.set_visible_child_name("report")
+            self.ui_suggestion_radiobutton.set_active(True)
+
+        self.ui_menuback_button.set_sensitive(True)
+        self.ui_distro_entry.set_text("{}".format(self.user_distro_full))
+
+    def on_ui_selectpicture_button_clicked(self, button):
+        file_chooser = Gtk.FileChooserDialog(title=_("Select Image(s)"), parent=self.main_window,
+                                             action=Gtk.FileChooserAction.OPEN)
+        file_chooser.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
+        file_chooser.add_button(_("Open"), Gtk.ResponseType.ACCEPT).get_style_context().add_class("suggested-action")
+        file_chooser.set_select_multiple(True)
+
+        filter_all = Gtk.FileFilter()
+        filter_all.set_name(_("All supported files"))
+        filter_all.add_mime_type("image/png")
+        filter_all.add_mime_type("image/jpg")
+        filter_all.add_mime_type("image/jpeg")
+
+        filter_png = Gtk.FileFilter()
+        filter_png.set_name(_("PNG files"))
+        filter_png.add_mime_type("image/png")
+
+        filter_jpg = Gtk.FileFilter()
+        filter_jpg.set_name(_("JPG/JPEG files"))
+        filter_jpg.add_mime_type("image/jpg")
+        filter_jpg.add_mime_type("image/jpeg")
+
+        file_chooser.add_filter(filter_all)
+        file_chooser.add_filter(filter_png)
+        file_chooser.add_filter(filter_jpg)
+        file_chooser.set_filter(filter_all)
+
+        response = file_chooser.run()
+        if response == Gtk.ResponseType.ACCEPT:
+            self.add_pictures_to_ui(file_chooser.get_filenames())
+        file_chooser.destroy()
+
+    def on_ui_report_email_entry_icon_press(self, entry, icon_pos, event):
+        print("on_ui_report_email_entry_icon_press")
+        entry.set_text("")
+
+    def on_ui_menuback_button_clicked(self, button):
+        self.ui_main_stack.set_visible_child_name("home")
+        self.ui_menuback_button.set_sensitive(False)
+
+    def on_ui_reportcancel_button_clicked(self, button):
+        self.ui_main_stack.set_visible_child_name("home")
+
     def on_menu_show_app(self, *args):
         window_state = self.main_window.is_visible()
         if window_state:
@@ -159,7 +302,6 @@ class MainWindow(object):
             self.main_window.present()
 
     def on_menu_quit_app(self, *args):
-        subprocess.run(["redshift", "-x"])
         if self.about_dialog.is_visible():
             self.about_dialog.hide()
         self.main_window.get_application().quit()
