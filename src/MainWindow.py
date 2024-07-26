@@ -111,12 +111,14 @@ class MainWindow(object):
 
         self.ui_main_stack = self.GtkBuilder.get_object("ui_main_stack")
 
+
         self.ui_pictures_box = self.GtkBuilder.get_object("ui_pictures_box")
         self.ui_selectpicture_button = self.GtkBuilder.get_object("ui_selectpicture_button")
 
         self.ui_report_email_entry = self.GtkBuilder.get_object("ui_report_email_entry")
         self.ui_distro_entry = self.GtkBuilder.get_object("ui_distro_entry")
 
+        self.ui_addpicinfo_label = self.GtkBuilder.get_object("ui_addpicinfo_label")
         self.ui_suggestion_radiobutton = self.GtkBuilder.get_object("ui_suggestion_radiobutton")
         self.ui_bugreport_radiobutton = self.GtkBuilder.get_object("ui_bugreport_radiobutton")
 
@@ -225,6 +227,7 @@ class MainWindow(object):
         self.ui_pictures_box.show_all()
 
         self.ui_selectpicture_button.set_visible(not len(self.pictures) == 3)
+        self.ui_addpicinfo_label.set_visible(len(self.pictures) == 0)
 
     def on_picture_delete_button_clicked(self, button):
         for row in self.ui_pictures_box:
@@ -235,6 +238,7 @@ class MainWindow(object):
                 self.pictures.pop(index)
 
         self.ui_selectpicture_button.set_visible(not len(self.pictures) == 3)
+        self.ui_addpicinfo_label.set_visible(len(self.pictures) == 0)
 
     def on_ui_bugreport_button_clicked(self, button):
         if button.get_name() == "bug":

@@ -980,6 +980,21 @@
                           </packing>
                         </child>
                         <child>
+                          <object class="GtkLabel" id="ui_addpicinfo_label">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="label" translatable="yes">You can add up to 3 pictures.</property>
+                            <attributes>
+                              <attribute name="weight" value="light"/>
+                            </attributes>
+                          </object>
+                          <packing>
+                            <property name="expand">False</property>
+                            <property name="fill">True</property>
+                            <property name="position">1</property>
+                          </packing>
+                        </child>
+                        <child>
                           <object class="GtkBox" id="ui_pictures_box">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
@@ -991,7 +1006,7 @@
                           <packing>
                             <property name="expand">False</property>
                             <property name="fill">True</property>
-                            <property name="position">1</property>
+                            <property name="position">2</property>
                           </packing>
                         </child>
                       </object>
