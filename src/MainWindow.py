@@ -8,8 +8,8 @@ Created on Thu Jul 25 14:53:13 2024
 
 import os
 import signal
-import subprocess
-
+import requests
+import base64
 import distro
 import gi
 from PIL import Image
@@ -114,15 +114,18 @@ class MainWindow(object):
 
         self.ui_pictures_box = self.GtkBuilder.get_object("ui_pictures_box")
         self.ui_selectpicture_button = self.GtkBuilder.get_object("ui_selectpicture_button")
+        self.ui_addpicinfo_label = self.GtkBuilder.get_object("ui_addpicinfo_label")
 
         self.ui_report_email_entry = self.GtkBuilder.get_object("ui_report_email_entry")
         self.ui_distro_entry = self.GtkBuilder.get_object("ui_distro_entry")
-
-        self.ui_addpicinfo_label = self.GtkBuilder.get_object("ui_addpicinfo_label")
         self.ui_suggestion_radiobutton = self.GtkBuilder.get_object("ui_suggestion_radiobutton")
         self.ui_bugreport_radiobutton = self.GtkBuilder.get_object("ui_bugreport_radiobutton")
+        self.ui_report_title_entry = self.GtkBuilder.get_object("ui_report_title_entry")
+        self.ui_report_content_textview = self.GtkBuilder.get_object("ui_report_content_textview")
+        self.ui_report_content_textbuffer = self.GtkBuilder.get_object("ui_report_content_textbuffer")
 
     def define_variables(self):
+        self.server = "http://161.9.194.160/eta-help-server/etahelp23.php"
         self.pictures = []
 
         self.user_distro = ", ".join(filter(bool, (distro.name(), distro.version(), distro.codename())))
@@ -176,6 +179,24 @@ class MainWindow(object):
 
     def set_autostart(self):
         self.UserSettings.set_autostart(self.UserSettings.config_autostart)
+
+    def get_mac(self):
+        if_path = "/sys/class/net"
+        mac_address = ""
+        try:
+            for root, dirs, files in os.walk(if_path):
+                for interface in dirs:
+                    mac_dir = os.path.join(root, interface, "address")
+                    mac_dir_exist = os.path.exists(mac_dir)
+                    wireless_dir = not os.path.exists(os.path.join(root, interface, "wireless"))
+                    if mac_dir_exist and interface != "lo" and wireless_dir:
+                        with open(mac_dir, "r") as f:
+                            mac = f.readline().strip().upper()
+                            if mac and len(mac) > 0:
+                                mac_address = mac
+        except Exception as e:
+            print("Exception on get_mac: {}".format(e))
+        return mac_address
 
     def add_pictures_to_ui(self, pictures):
 
@@ -283,6 +304,46 @@ class MainWindow(object):
         if response == Gtk.ResponseType.ACCEPT:
             self.add_pictures_to_ui(file_chooser.get_filenames())
         file_chooser.destroy()
+
+    def on_ui_sendreport_button_clicked(self, button):
+        def get_base64(file_abspath):
+            img_string = ""
+            try:
+                with open(file_abspath, "rb") as img_file:
+                    img_bytes = base64.b64encode(img_file.read())
+                    img_string = img_bytes.decode("utf-8")
+            except Exception as e:
+                print("Exception on get_base64: {}".format(e))
+            return img_string
+
+        report_type = ""
+        if self.ui_bugreport_radiobutton.get_active():
+            report_type = _("ETAP Bug Report")
+        elif self.ui_suggestion_radiobutton.get_active():
+            report_type = _("ETAP Suggestion")
+
+        report_email = self.ui_report_email_entry.get_text()
+        report_title = self.ui_report_title_entry.get_text()
+        report_content = self.ui_report_content_textbuffer.get_text(self.ui_report_content_textbuffer.get_start_iter(),
+                                                                    self.ui_report_content_textbuffer.get_end_iter(),
+                                                                    True)
+
+        json_data = {"mac": self.get_mac(), "subject": report_type, "title": report_title, "details": report_content,
+                     "from": report_email, "distro": self.user_distro_full,
+                     "image1": "", "image2": "", "image3": ""}
+
+        i = 1
+        for picture in self.pictures:
+            if os.path.isfile(picture):
+                json_data["image{}".format(i)] = get_base64(picture)
+                json_data["image{}_name".format(i)] = os.path.basename(picture)
+            i += 1
+
+        # print(json_data)
+
+        sendrequest = requests.post(self.server, json=json_data)
+
+        print(sendrequest.json())
 
     def on_ui_report_email_entry_icon_press(self, entry, icon_pos, event):
         print("on_ui_report_email_entry_icon_press")
