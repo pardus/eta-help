@@ -53,6 +53,8 @@ data_files = [
                  ("/usr/share/pardus/eta-help/data",
                   ["data/tr.org.pardus.eta-help-autostart.desktop",
                    "data/eta-help.svg", ]),
+                 ("/etc/skel/.config/autostart",
+                  ["data/tr.org.pardus.eta-help-autostart.desktop"]),
                  ("/usr/share/icons/hicolor/scalable/apps/",
                   ["data/eta-help.svg", ])
              ] + create_mo_files()
