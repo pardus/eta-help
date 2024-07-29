@@ -216,6 +216,14 @@ class MainWindow(object):
                 continue
 
             if (img.format == "JPEG" or img.format == "PNG") and picture not in self.pictures:
+
+                size = os.path.getsize(picture)
+                if size > 10000000:
+                    print("{} size is {} ({})".format(picture, GLib.format_size(size), size))
+                    utils.ErrorDialog(_("Error"), "{}".format(
+                        "{} size is {} ({})".format(picture, GLib.format_size(size), size)))
+                    continue
+
                 vert_box = Gtk.Box.new(Gtk.Orientation.VERTICAL, 5)
                 picture_image = Gtk.Image.new_from_pixbuf(
                     GdkPixbuf.Pixbuf.new_from_file_at_scale(picture, 144, 89, False))
