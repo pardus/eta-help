@@ -47,6 +47,7 @@ data_files = [
                  ("/usr/share/pardus/eta-help/src",
                   ["src/Main.py",
                    "src/MainWindow.py",
+                   "src/Server.py",
                    "src/UserSettings.py",
                    "src/__version__"]),
                  ("/usr/share/pardus/eta-help/data",
