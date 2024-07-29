@@ -8,7 +8,6 @@ Created on Thu Jul 25 14:53:13 2024
 
 import os
 import signal
-import requests
 import base64
 import distro
 import gi
@@ -28,6 +27,7 @@ except:
     from gi.repository import AyatanaAppIndicator3 as appindicator
 
 from UserSettings import UserSettings
+from Server import Server
 import utils
 
 import locale
@@ -97,6 +97,9 @@ class MainWindow(object):
             self.main_window.show_all()
 
         self.set_indicator()
+
+        self.Server = Server()
+        self.Server.on_server_response = self.on_server_response
 
     def define_components(self):
         self.main_window = self.GtkBuilder.get_object("ui_main_window")
@@ -179,6 +182,10 @@ class MainWindow(object):
 
     def set_autostart(self):
         self.UserSettings.set_autostart(self.UserSettings.config_autostart)
+
+    def on_server_response(self, status, response):
+        print(status)
+        print(response)
 
     def get_mac(self):
         if_path = "/sys/class/net"
@@ -347,11 +354,7 @@ class MainWindow(object):
                 json_data["image{}_name".format(i)] = os.path.basename(picture)
             i += 1
 
-        # print(json_data)
-
-        sendrequest = requests.post(self.server, json=json_data)
-
-        print(sendrequest.json())
+        self.Server.post(self.server, json_data)
 
     def on_ui_report_email_entry_icon_press(self, entry, icon_pos, event):
         print("on_ui_report_email_entry_icon_press")
