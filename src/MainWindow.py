@@ -11,6 +11,7 @@ import signal
 import base64
 import distro
 import webbrowser
+import re
 import gi
 from PIL import Image
 
@@ -347,6 +348,15 @@ class MainWindow(object):
             self.ui_sendreportinfo_label.set_visible(False)
             return True
 
+        def is_valid_email(email):
+            email_regex = r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)"
+            if re.match(email_regex, email) is None:
+                self.ui_sendreportinfo_label.set_visible(True)
+                return False
+            self.ui_sendreportinfo_label.set_visible(False)
+            return True
+
+
         report_type = ""
         if self.ui_bugreport_radiobutton.get_active():
             report_type = _("ETAP Bug Report")
@@ -369,6 +379,10 @@ class MainWindow(object):
 
         if not control_text(report_email):
             self.ui_sendreportinfo_label.set_markup("<span color='red'>{}</span>".format(_("E-Mail is empty")))
+            return
+
+        if not is_valid_email(report_email):
+            self.ui_sendreportinfo_label.set_markup("<span color='red'>{}</span>".format(_("Invalid E-Mail")))
             return
 
         json_data = {"mac": self.get_mac(), "subject": report_type, "title": report_title, "details": report_content,
@@ -428,7 +442,6 @@ class MainWindow(object):
         self.pictures.clear()
 
     def on_ui_report_email_entry_icon_press(self, entry, icon_pos, event):
-        print("on_ui_report_email_entry_icon_press")
         entry.set_text("")
 
     def on_ui_menuback_button_clicked(self, button):
