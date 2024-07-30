@@ -10,6 +10,7 @@ import os
 import signal
 import base64
 import distro
+import webbrowser
 import gi
 from PIL import Image
 
@@ -439,6 +440,24 @@ class MainWindow(object):
         self.ui_main_stack.set_visible_child_name("home")
         self.ui_menuback_button.set_sensitive(False)
         self.ui_sendreportinfo_label.set_visible(False)
+
+    def on_ui_forum_button_clicked(self, button):
+        webbrowser.open("https://forum.pardus.org.tr")
+
+    def on_ui_community_button_clicked(self, button):
+        webbrowser.open("https://gonullu.pardus.org.tr")
+
+    def on_ui_contribute_button_clicked(self, button):
+        webbrowser.open("https://gonullu.pardus.org.tr/katki-sagla")
+
+    def on_ui_faq_button_clicked(self, button):
+        webbrowser.open("https://www.pardus.org.tr/sss")
+
+    def on_ui_docs_button_clicked(self, button):
+        webbrowser.open("https://belge.pardus.org.tr")
+
+    def on_ui_learn_button_clicked(self, button):
+        webbrowser.open("https://uzem.pardus.org.tr")
 
     def on_menu_show_app(self, *args):
         window_state = self.main_window.is_visible()
