@@ -433,9 +433,12 @@ class MainWindow(object):
     def on_ui_menuback_button_clicked(self, button):
         self.ui_main_stack.set_visible_child_name("home")
         self.ui_menuback_button.set_sensitive(False)
+        self.ui_sendreportinfo_label.set_visible(False)
 
     def on_ui_reportcancel_button_clicked(self, button):
         self.ui_main_stack.set_visible_child_name("home")
+        self.ui_menuback_button.set_sensitive(False)
+        self.ui_sendreportinfo_label.set_visible(False)
 
     def on_menu_show_app(self, *args):
         window_state = self.main_window.is_visible()
