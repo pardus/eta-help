@@ -98,6 +98,8 @@ class MainWindow(object):
 
         self.set_indicator()
 
+        self.last_init_ui()
+
         self.Server = Server()
         self.Server.on_server_response = self.on_server_response
 
@@ -126,6 +128,13 @@ class MainWindow(object):
         self.ui_report_title_entry = self.GtkBuilder.get_object("ui_report_title_entry")
         self.ui_report_content_textview = self.GtkBuilder.get_object("ui_report_content_textview")
         self.ui_report_content_textbuffer = self.GtkBuilder.get_object("ui_report_content_textbuffer")
+        self.ui_sendreportinfo_label = self.GtkBuilder.get_object("ui_sendreportinfo_label")
+        self.ui_sendreport_button = self.GtkBuilder.get_object("ui_sendreport_button")
+
+        self.ui_reportsplash_box = self.GtkBuilder.get_object("ui_reportsplash_box")
+        self.ui_reportdone_box = self.GtkBuilder.get_object("ui_reportdone_box")
+        self.ui_reportdone_button = self.GtkBuilder.get_object("ui_reportdone_button")
+        self.ui_reportdone_label = self.GtkBuilder.get_object("ui_reportdone_label")
 
     def define_variables(self):
         self.server = "http://161.9.194.160/eta-help-server/etahelp23.php"
@@ -149,6 +158,9 @@ class MainWindow(object):
             os.path.dirname(os.path.abspath(__file__)) + "/../data/learn.png", 233, 213, False))
 
         self.ui_menuback_button.set_sensitive(False)
+
+    def last_init_ui(self):
+        self.ui_sendreportinfo_label.set_visible(False)
 
     def user_settings(self):
         self.UserSettings = UserSettings()
@@ -182,10 +194,6 @@ class MainWindow(object):
 
     def set_autostart(self):
         self.UserSettings.set_autostart(self.UserSettings.config_autostart)
-
-    def on_server_response(self, status, response):
-        print(status)
-        print(response)
 
     def get_mac(self):
         if_path = "/sys/class/net"
@@ -331,6 +339,13 @@ class MainWindow(object):
                 print("Exception on get_base64: {}".format(e))
             return img_string
 
+        def control_text(text):
+            if text.strip() == "":
+                self.ui_sendreportinfo_label.set_visible(True)
+                return False
+            self.ui_sendreportinfo_label.set_visible(False)
+            return True
+
         report_type = ""
         if self.ui_bugreport_radiobutton.get_active():
             report_type = _("ETAP Bug Report")
@@ -343,6 +358,18 @@ class MainWindow(object):
                                                                     self.ui_report_content_textbuffer.get_end_iter(),
                                                                     True)
 
+        if not control_text(report_title):
+            self.ui_sendreportinfo_label.set_markup("<span color='red'>{}</span>".format(_("Title is empty")))
+            return
+
+        if not control_text(report_content):
+            self.ui_sendreportinfo_label.set_markup("<span color='red'>{}</span>".format(_("Content is empty")))
+            return
+
+        if not control_text(report_email):
+            self.ui_sendreportinfo_label.set_markup("<span color='red'>{}</span>".format(_("E-Mail is empty")))
+            return
+
         json_data = {"mac": self.get_mac(), "subject": report_type, "title": report_title, "details": report_content,
                      "from": report_email, "distro": self.user_distro_full,
                      "image1": "", "image2": "", "image3": ""}
@@ -354,7 +381,50 @@ class MainWindow(object):
                 json_data["image{}_name".format(i)] = os.path.basename(picture)
             i += 1
 
+        GLib.idle_add(self.ui_menuback_button.set_sensitive, False)
+        GLib.idle_add(self.ui_sendreport_button.set_sensitive, False)
+        GLib.idle_add(self.ui_reportsplash_box.set_visible, True)
+        GLib.idle_add(self.ui_reportdone_box.set_visible, False)
+        GLib.idle_add(self.ui_main_stack.set_visible_child_name, "splash")
+
         self.Server.post(self.server, json_data)
+
+    def on_server_response(self, status, response, error_message=""):
+        print("on_server_response")
+        print(status)
+        print(response)
+        print(error_message)
+
+        GLib.idle_add(self.ui_sendreport_button.set_sensitive, True)
+        GLib.idle_add(self.ui_reportsplash_box.set_visible, False)
+        GLib.idle_add(self.ui_reportdone_box.set_visible, True)
+        if status and response and response["status"]:
+            self.ui_reportdone_label.set_text(_("Your request has been sent successfully."))
+            self.ui_reportdone_button.set_label(_("Home Page"))
+            self.ui_reportdone_button.get_style_context().add_class("suggested-action")
+            self.ui_reportdone_button.name = "success"
+        else:
+            self.ui_reportdone_label.set_text("{}\n\n{}".format(_("Your request could not be sent."), error_message))
+            self.ui_reportdone_button.set_label(_("Try Again"))
+            if self.ui_reportdone_button.get_style_context().has_class("suggested-action"):
+                self.ui_reportdone_button.get_style_context().remove_class("suggested-action")
+            self.ui_reportdone_button.name = "error"
+
+    def on_ui_reportdone_button_clicked(self, button):
+        if button.name == "success":
+            self.ui_main_stack.set_visible_child_name("home")
+            self.clear_report_data()
+        elif button.name == "error":
+            self.ui_main_stack.set_visible_child_name("report")
+
+    def clear_report_data(self):
+        self.ui_report_title_entry.set_text("")
+        self.ui_report_email_entry.set_text("")
+        start, end = self.ui_report_content_textbuffer.get_bounds()
+        self.ui_report_content_textbuffer.delete(start, end)
+        for row in self.ui_pictures_box:
+            self.ui_pictures_box.remove(row)
+        self.pictures.clear()
 
     def on_ui_report_email_entry_icon_press(self, entry, icon_pos, event):
         print("on_ui_report_email_entry_icon_press")

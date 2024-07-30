@@ -35,12 +35,16 @@ class Server(object):
             if message.status_code == Soup.Status.SSL_FAILED:
                 self.session.props.ssl_strict = False
             print("on_finished Error: {}, {}".format(error.domain, error.message))
-            self.on_server_response(False, None)  # Send to MainWindow
+            self.on_server_response(False, None, error_message="{}".format(error.message))
             return False
 
         status_code = message.status_code
+        print("status_code: {}".format(status_code))
 
         if input_stream:
+            if status_code == 404:
+                self.on_server_response(False, None)  # Send to MainWindow
+                return False
             data_input_stream = Gio.DataInputStream.new(input_stream)
             line, length = data_input_stream.read_line_utf8()
 
