@@ -118,6 +118,7 @@ class MainWindow(object):
 
         self.ui_main_stack = self.GtkBuilder.get_object("ui_main_stack")
 
+        self.ui_report_content_scrolledwindow = self.GtkBuilder.get_object("ui_report_content_scrolledwindow")
 
         self.ui_pictures_box = self.GtkBuilder.get_object("ui_pictures_box")
         self.ui_selectpicture_button = self.GtkBuilder.get_object("ui_selectpicture_button")
@@ -142,6 +143,8 @@ class MainWindow(object):
         self.server = "http://161.9.194.160/eta-help-server/etahelp23.php"
         self.pictures = []
 
+        self.current_desktop = self.get_current_desktop()
+
         self.user_distro = ", ".join(filter(bool, (distro.name(), distro.version(), distro.codename())))
         desktop_env = utils.get_desktop_env()
         desktop_env_vers = utils.get_desktop_env_version(desktop_env)
@@ -161,8 +164,21 @@ class MainWindow(object):
 
         self.ui_menuback_button.set_sensitive(False)
 
+        if "cinnamon" in self.current_desktop:
+            self.ui_report_content_scrolledwindow.set_min_content_width(483)
+
     def last_init_ui(self):
         self.ui_sendreportinfo_label.set_visible(False)
+
+    def get_current_desktop(self):
+        if "XDG_CURRENT_DESKTOP" in os.environ:
+            return os.environ["XDG_CURRENT_DESKTOP"].lower()
+        elif "DESKTOP_SESSION" in os.environ:
+            return os.environ["DESKTOP_SESSION"].lower()
+        elif "SESSION" in os.environ:
+            return os.environ["SESSION"].lower()
+        else:
+            return ""
 
     def user_settings(self):
         self.UserSettings = UserSettings()
