@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-25 16:10+0300\n"
-"PO-Revision-Date: 2024-07-25 16:10+0300\n"
+"PO-Revision-Date: 2024-07-31 15:38+0300\n"
 "Last-Translator: Fatih Altun <fatih.altun@pardus.org.tr>\n"
 "Language-Team: Turkish <dev@pardus.org.tr>\n"
 "Language: tr\n"
@@ -21,11 +21,11 @@ msgstr ""
 
 #: ui/MainWindow.glade:85 src/MainWindow.py:56 src/MainWindow.py:105
 msgid "ETA Help"
-msgstr "ETA Arıza Kayıt"
+msgstr ""
 
 #: ui/MainWindow.glade:114
 msgid "ETA Help."
-msgstr "ETA Arıza Kayıt."
+msgstr ""
 
 #. Name Surname <example@examplemail.com>
 #: ui/MainWindow.glade:117
@@ -34,7 +34,7 @@ msgstr "Fatih Altun <fatih.altun@pardus.org.tr>"
 
 #: src/MainWindow.py:60
 msgid "About ETA Help"
-msgstr "ETA Arıza Kayıt Hakkında"
+msgstr ""
 
 #: src/MainWindow.py:111
 msgid "Quit"
