@@ -765,6 +765,7 @@
                         <property name="can-focus">True</property>
                         <property name="halign">end</property>
                         <property name="hexpand">True</property>
+                        <property name="max-length">100</property>
                       </object>
                       <packing>
                         <property name="expand">False</property>
@@ -873,6 +874,7 @@
                         <property name="can-focus">True</property>
                         <property name="halign">end</property>
                         <property name="hexpand">True</property>
+                        <property name="max-length">100</property>
                         <property name="secondary-icon-name">edit-delete-symbolic</property>
                         <signal name="icon-press" handler="on_ui_report_email_entry_icon_press" swapped="no"/>
                       </object>

@@ -401,6 +401,9 @@ class MainWindow(object):
             self.ui_sendreportinfo_label.set_markup("<span color='red'>{}</span>".format(_("Invalid E-Mail")))
             return
 
+        if len(report_content) > 5000:
+            report_content = report_content[:5000]
+
         json_data = {"mac": self.get_mac(), "subject": report_type, "title": report_title, "details": report_content,
                      "from": report_email, "distro": self.user_distro_full,
                      "image1": "", "image2": "", "image3": ""}
