@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-25 16:10+0300\n"
+"POT-Creation-Date: 2024-08-01 18:53+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,31 +17,195 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ui/MainWindow.glade:85 src/MainWindow.py:56 src/MainWindow.py:105
+#: ui/MainWindow.glade:143
+msgid "<span size='x-large'><b>Forum</b></span>"
+msgstr ""
+
+#: ui/MainWindow.glade:156
+msgid "Discuss and share"
+msgstr ""
+
+#: ui/MainWindow.glade:218
+msgid "<span size='x-large'><b>Bug Report</b></span>"
+msgstr ""
+
+#: ui/MainWindow.glade:231
+msgid "Report any bugs you find"
+msgstr ""
+
+#: ui/MainWindow.glade:293
+msgid "<span size='x-large'><b>Suggestions</b></span>"
+msgstr ""
+
+#: ui/MainWindow.glade:306
+msgid "Make suggestions"
+msgstr ""
+
+#: ui/MainWindow.glade:353
+msgid "<span size='x-large'><b>Sources</b></span>"
+msgstr ""
+
+#: ui/MainWindow.glade:385
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: ui/MainWindow.glade:434
+msgid "Knowledge Base/Documentation"
+msgstr ""
+
+#: ui/MainWindow.glade:483
+msgid "Distance Learning"
+msgstr ""
+
+#: ui/MainWindow.glade:563
+msgid "<span size='large'><b>Contribute</b></span>"
+msgstr ""
+
+#: ui/MainWindow.glade:609
+msgid "<span size='large'><b>Community News</b></span>"
+msgstr ""
+
+#: ui/MainWindow.glade:653
+msgid "Send Feedback"
+msgstr ""
+
+#: ui/MainWindow.glade:675
+msgid "Type"
+msgstr ""
+
+#: ui/MainWindow.glade:696
+msgid "Suggestion"
+msgstr ""
+
+#: ui/MainWindow.glade:712
+msgid "Bug Report"
+msgstr ""
+
+#: ui/MainWindow.glade:751
+msgid "Title"
+msgstr ""
+
+#: ui/MainWindow.glade:795
+msgid "Content"
+msgstr ""
+
+#: ui/MainWindow.glade:860
+msgid "E-Mail"
+msgstr ""
+
+#: ui/MainWindow.glade:906
+msgid "Version"
+msgstr ""
+
+#: ui/MainWindow.glade:951
+msgid "Pictures"
+msgstr ""
+
+#: ui/MainWindow.glade:997
+msgid "You can add up to 3 pictures. Maximum picture size: 10 MiB."
+msgstr ""
+
+#: ui/MainWindow.glade:1058 src/MainWindow.py:320
+msgid "Cancel"
+msgstr ""
+
+#: ui/MainWindow.glade:1072
+msgid "Send"
+msgstr ""
+
+#: ui/MainWindow.glade:1136
+msgid "Your request is being sent. Please wait..."
+msgstr ""
+
+#: ui/MainWindow.glade:1260 src/MainWindow.py:63 src/MainWindow.py:192
 msgid "ETA Help"
 msgstr ""
 
-#: ui/MainWindow.glade:114
+#: ui/MainWindow.glade:1308
 msgid "ETA Help."
 msgstr ""
 
 #. Name Surname <example@examplemail.com>
-#: ui/MainWindow.glade:117
+#: ui/MainWindow.glade:1311
 msgid "translator-credits"
 msgstr ""
 
-#: src/MainWindow.py:60
+#: src/MainWindow.py:67
 msgid "About ETA Help"
 msgstr ""
 
-#: src/MainWindow.py:111
+#: src/MainWindow.py:198
 msgid "Quit"
 msgstr ""
 
-#: src/MainWindow.py:122 src/MainWindow.py:136
+#: src/MainWindow.py:209 src/MainWindow.py:501
 msgid "Hide App"
 msgstr ""
 
-#: src/MainWindow.py:124 src/MainWindow.py:133 src/MainWindow.py:151
+#: src/MainWindow.py:211 src/MainWindow.py:498 src/MainWindow.py:515
 msgid "Show App"
+msgstr ""
+
+#: src/MainWindow.py:244 src/MainWindow.py:248 src/MainWindow.py:256
+msgid "Error"
+msgstr ""
+
+#: src/MainWindow.py:318
+msgid "Select Image(s)"
+msgstr ""
+
+#: src/MainWindow.py:321
+msgid "Open"
+msgstr ""
+
+#: src/MainWindow.py:325
+msgid "All supported files"
+msgstr ""
+
+#: src/MainWindow.py:331
+msgid "PNG files"
+msgstr ""
+
+#: src/MainWindow.py:335
+msgid "JPG/JPEG files"
+msgstr ""
+
+#: src/MainWindow.py:378
+msgid "ETAP Bug Report"
+msgstr ""
+
+#: src/MainWindow.py:380
+msgid "ETAP Suggestion"
+msgstr ""
+
+#: src/MainWindow.py:389
+msgid "Title is empty"
+msgstr ""
+
+#: src/MainWindow.py:393
+msgid "Content is empty"
+msgstr ""
+
+#: src/MainWindow.py:397
+msgid "E-Mail is empty"
+msgstr ""
+
+#: src/MainWindow.py:401
+msgid "Invalid E-Mail"
+msgstr ""
+
+#: src/MainWindow.py:436
+msgid "Your request has been sent successfully."
+msgstr ""
+
+#: src/MainWindow.py:437
+msgid "Home Page"
+msgstr ""
+
+#: src/MainWindow.py:441
+msgid "Your request could not be sent."
+msgstr ""
+
+#: src/MainWindow.py:442
+msgid "Try Again"
 msgstr ""
