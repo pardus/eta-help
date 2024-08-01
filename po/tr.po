@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-25 16:10+0300\n"
-"PO-Revision-Date: 2024-07-31 15:38+0300\n"
+"POT-Creation-Date: 2024-08-01 18:53+0300\n"
+"PO-Revision-Date: 2024-08-01 19:11+0300\n"
 "Last-Translator: Fatih Altun <fatih.altun@pardus.org.tr>\n"
 "Language-Team: Turkish <dev@pardus.org.tr>\n"
 "Language: tr\n"
@@ -19,31 +19,195 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0\n"
 "X-Generator: Gtranslator 42.0\n"
 
-#: ui/MainWindow.glade:85 src/MainWindow.py:56 src/MainWindow.py:105
-msgid "ETA Help"
-msgstr ""
+#: ui/MainWindow.glade:143
+msgid "<span size='x-large'><b>Forum</b></span>"
+msgstr "<span size='x-large'><b>Forum</b></span>"
 
-#: ui/MainWindow.glade:114
+#: ui/MainWindow.glade:156
+msgid "Discuss and share"
+msgstr "Tartış ve paylaş"
+
+#: ui/MainWindow.glade:218
+msgid "<span size='x-large'><b>Bug Report</b></span>"
+msgstr "Hata Raporu"
+
+#: ui/MainWindow.glade:231
+msgid "Report any bugs you find"
+msgstr "Bulduğun hataları raporla"
+
+#: ui/MainWindow.glade:293
+msgid "<span size='x-large'><b>Suggestions</b></span>"
+msgstr "<span size='x-large'><b>Öneriler</b></span>"
+
+#: ui/MainWindow.glade:306
+msgid "Make suggestions"
+msgstr "Önerilerde bulun"
+
+#: ui/MainWindow.glade:353
+msgid "<span size='x-large'><b>Sources</b></span>"
+msgstr "<span size='x-large'><b>Kaynaklar</b></span>"
+
+#: ui/MainWindow.glade:385
+msgid "Frequently Asked Questions"
+msgstr "Sıkça Sorulan Sorular"
+
+#: ui/MainWindow.glade:434
+msgid "Knowledge Base/Documentation"
+msgstr "Bilgi Bankası/Belgeler"
+
+#: ui/MainWindow.glade:483
+msgid "Distance Learning"
+msgstr "Uzaktan Eğitim"
+
+#: ui/MainWindow.glade:563
+msgid "<span size='large'><b>Contribute</b></span>"
+msgstr "<span size='large'><b>Katkı Sağla</b></span>"
+
+#: ui/MainWindow.glade:609
+msgid "<span size='large'><b>Community News</b></span>"
+msgstr "<span size='large'><b>Topluluk Haberleri</b></span>"
+
+#: ui/MainWindow.glade:653
+msgid "Send Feedback"
+msgstr "Geri Bildirim Gönder"
+
+#: ui/MainWindow.glade:675
+msgid "Type"
+msgstr "Tür"
+
+#: ui/MainWindow.glade:696
+msgid "Suggestion"
+msgstr "Öneri"
+
+#: ui/MainWindow.glade:712
+msgid "Bug Report"
+msgstr "Hata Raporu"
+
+#: ui/MainWindow.glade:751
+msgid "Title"
+msgstr "Başlık"
+
+#: ui/MainWindow.glade:795
+msgid "Content"
+msgstr "İçerik"
+
+#: ui/MainWindow.glade:860
+msgid "E-Mail"
+msgstr "E-Posta"
+
+#: ui/MainWindow.glade:906
+msgid "Version"
+msgstr "Sürüm"
+
+#: ui/MainWindow.glade:951
+msgid "Pictures"
+msgstr "Resimler"
+
+#: ui/MainWindow.glade:997
+msgid "You can add up to 3 pictures. Maximum picture size: 10 MiB."
+msgstr "En fazla 3 resim ekleyebilirsiniz. Maksimum resim boyutu: 10 MiB."
+
+#: ui/MainWindow.glade:1058 src/MainWindow.py:320
+msgid "Cancel"
+msgstr "İptal Et"
+
+#: ui/MainWindow.glade:1072
+msgid "Send"
+msgstr "Gönder"
+
+#: ui/MainWindow.glade:1136
+msgid "Your request is being sent. Please wait..."
+msgstr "İsteğiniz gönderiliyor. Lütfen bekleyin..."
+
+#: ui/MainWindow.glade:1260 src/MainWindow.py:63 src/MainWindow.py:192
+msgid "ETA Help"
+msgstr "ETA Yardım"
+
+#: ui/MainWindow.glade:1308
 msgid "ETA Help."
-msgstr ""
+msgstr "ETA Yardım."
 
 #. Name Surname <example@examplemail.com>
-#: ui/MainWindow.glade:117
+#: ui/MainWindow.glade:1311
 msgid "translator-credits"
 msgstr "Fatih Altun <fatih.altun@pardus.org.tr>"
 
-#: src/MainWindow.py:60
+#: src/MainWindow.py:67
 msgid "About ETA Help"
-msgstr ""
+msgstr "ETA Yardım Hakkında"
 
-#: src/MainWindow.py:111
+#: src/MainWindow.py:198
 msgid "Quit"
 msgstr "Çıkış"
 
-#: src/MainWindow.py:122 src/MainWindow.py:136
+#: src/MainWindow.py:209 src/MainWindow.py:501
 msgid "Hide App"
 msgstr "Gizle"
 
-#: src/MainWindow.py:124 src/MainWindow.py:133 src/MainWindow.py:151
+#: src/MainWindow.py:211 src/MainWindow.py:498 src/MainWindow.py:515
 msgid "Show App"
 msgstr "Göster"
+
+#: src/MainWindow.py:244 src/MainWindow.py:248 src/MainWindow.py:256
+msgid "Error"
+msgstr "Hata"
+
+#: src/MainWindow.py:318
+msgid "Select Image(s)"
+msgstr "Resim(leri) Seçin"
+
+#: src/MainWindow.py:321
+msgid "Open"
+msgstr "Aç"
+
+#: src/MainWindow.py:325
+msgid "All supported files"
+msgstr "Tüm desteklenen dosyalar"
+
+#: src/MainWindow.py:331
+msgid "PNG files"
+msgstr "PNG dosyaları"
+
+#: src/MainWindow.py:335
+msgid "JPG/JPEG files"
+msgstr "JPG/JPEG dosyaları"
+
+#: src/MainWindow.py:378
+msgid "ETAP Bug Report"
+msgstr "ETAP Hata Raposu"
+
+#: src/MainWindow.py:380
+msgid "ETAP Suggestion"
+msgstr "ETAP Öneri"
+
+#: src/MainWindow.py:389
+msgid "Title is empty"
+msgstr "Başlık boş"
+
+#: src/MainWindow.py:393
+msgid "Content is empty"
+msgstr "İçerik boş"
+
+#: src/MainWindow.py:397
+msgid "E-Mail is empty"
+msgstr "E-Posta Boş"
+
+#: src/MainWindow.py:401
+msgid "Invalid E-Mail"
+msgstr "Geçersiz E-Posta"
+
+#: src/MainWindow.py:436
+msgid "Your request has been sent successfully."
+msgstr "İsteğiniz başarıyla gönderildi."
+
+#: src/MainWindow.py:437
+msgid "Home Page"
+msgstr "Ana Sayfa"
+
+#: src/MainWindow.py:441
+msgid "Your request could not be sent."
+msgstr "İsteğiniz gönderilemedi."
+
+#: src/MainWindow.py:442
+msgid "Try Again"
+msgstr "Tekrar Dene"

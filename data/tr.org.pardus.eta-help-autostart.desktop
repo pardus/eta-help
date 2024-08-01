@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=ETA Help
-Name[tr]=ETA Arıza Kayıt
+Name[tr]=ETA Yardım
 Comment=Sends your help message and screenshot
 Comment[tr]=Yardım mesajınızı ve ekran resminizi gönderir
 Exec=eta-help --tray
