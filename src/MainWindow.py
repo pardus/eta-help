@@ -140,7 +140,7 @@ class MainWindow(object):
         self.ui_reportdone_label = self.GtkBuilder.get_object("ui_reportdone_label")
 
     def define_variables(self):
-        self.server = "http://161.9.194.160/eta-help-server/etahelp23.php"
+        self.server = "http://etahelp.etap.org.tr/etahelp23.php"
         self.pictures = []
 
         self.current_desktop = self.get_current_desktop()
