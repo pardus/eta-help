@@ -1,5 +1,27 @@
 eta-help (0.0.1) unstable; urgency=medium
 
-  * Initial Commit
+  * Add initial welcome page to ui
+  * Add send report page
+  * Add add image tooltip
+  * Add sendreport backend with requests as temporary
+  * Add picture size control
+  * Use Soup instead of requests
+  * Add Server.py to setup.py
+  * Add autostart file to skel on setup.py
+  * Add utils.py to setup.py
+  * Add missing image files to setup.py
+  * Add send report splash, done page and controls
+  * Update back button controls
+  * Add web page button actions
+  * Add regex control for email
+  * Update Turkish translations
+  * Add get current_desktop and desktop control for ui
+  * Add max-length for entry and textview
+  * Add homogeneous to report buttons box
+  * Update some spaces
+  * Update pot file
+  * Update Turkish translations
+  * Fix typo
+  * Update server address
 
- -- Fatih Altun <fatih.altun@pardus.org.tr>  Sun, 20 Aug 2023 16:25:25 +0300
+ -- Fatih Altun <fatih.altun@pardus.org.tr>  Sat, 26 Oct 2024 00:10:19 +0300
