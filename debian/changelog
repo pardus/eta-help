@@ -1,3 +1,9 @@
+eta-help (0.0.2) unstable; urgency=medium
+
+  * Update copyright
+
+ -- Fatih Altun <fatih.altun@pardus.org.tr>  Tue, 10 Dec 2024 09:04:47 +0300
+
 eta-help (0.0.1) unstable; urgency=medium
 
   * Add initial welcome page to ui
