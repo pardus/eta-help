@@ -24,14 +24,14 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
      inkscape:zoom="6.5923121"
-     inkscape:cx="-5.991828"
-     inkscape:cy="42.928793"
+     inkscape:cx="-9.2532027"
+     inkscape:cy="33.372206"
      inkscape:window-width="1920"
      inkscape:window-height="1005"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="g1"
+     inkscape:current-layer="g3071"
      showgrid="false" />
   <defs
      id="defs1">
@@ -70,21 +70,21 @@
              transform="matrix(0.76873597,0,0,0.76873597,2725.3278,71.816446)">
             <g
                id="g3260"
-               style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-opacity:1"
+               style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-opacity:1;stroke-width:9.69158681;stroke-dasharray:none"
                transform="matrix(3.2575004,0,0,3.2575004,7009.4743,449.45634)">
               <g
                  id="g3231"
                  transform="translate(-4.7625002,3.7849617)"
-                 style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-opacity:1">
+                 style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-opacity:1;stroke-width:9.69158681;stroke-dasharray:none">
                 <circle
-                   style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-width:4.99999;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+                   style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-width:9.69158681;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
                    id="path3149-1"
                    cx="81.961967"
                    cy="174.64655"
                    r="28.926363"
                    transform="matrix(0,1,1,0,0,0)" />
                 <circle
-                   style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-width:4.99999;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+                   style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-width:9.69158681;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
                    id="path3149-1-3"
                    cx="207.46811"
                    cy="174.64655"
@@ -94,16 +94,16 @@
               <g
                  id="g3231-5"
                  transform="translate(-134.73408,3.7849617)"
-                 style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-opacity:1">
+                 style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-opacity:1;stroke-width:9.69158681;stroke-dasharray:none">
                 <circle
-                   style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-width:4.99999;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+                   style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-width:9.69158681;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
                    id="path3149-1-9"
                    cx="81.961967"
                    cy="174.64655"
                    r="28.926363"
                    transform="matrix(0,1,1,0,0,0)" />
                 <circle
-                   style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-width:4.99999;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+                   style="fill:none;fill-opacity:1;stroke:#33b5d9;stroke-width:9.69158681;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
                    id="path3149-1-3-3"
                    cx="207.46811"
                    cy="174.64655"
@@ -118,7 +118,7 @@
                cy="933.19513"
                r="233.25568" />
             <circle
-               style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:87.6947;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+               style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:60.3878489;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
                id="path10-8"
                cx="7351.5117"
                cy="933.19513"
