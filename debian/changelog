@@ -1,3 +1,13 @@
+eta-help (0.0.3) unstable; urgency=medium
+
+  * Update app icon
+  * Add app status icon
+  * Update indicator icon name
+  * Add status icon to setup.py
+  * Update icons
+
+ -- Fatih Altun <fatih.altun@pardus.org.tr>  Wed, 08 Jan 2025 16:27:56 +0300
+
 eta-help (0.0.2) unstable; urgency=medium
 
   * Update copyright
