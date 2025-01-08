@@ -187,7 +187,7 @@ class MainWindow(object):
 
     def init_indicator(self):
         self.indicator = appindicator.Indicator.new(
-            "eta-help", "eta-help", appindicator.IndicatorCategory.APPLICATION_STATUS)
+            "eta-help", "eta-help-status", appindicator.IndicatorCategory.APPLICATION_STATUS)
         self.indicator.set_status(appindicator.IndicatorStatus.ACTIVE)
         self.indicator.set_title(_("ETA Help"))
         self.menu = Gtk.Menu()
