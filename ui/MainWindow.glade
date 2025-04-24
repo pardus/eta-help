@@ -1164,6 +1164,7 @@
                         <property name="halign">center</property>
                         <property name="label">label</property>
                         <property name="justify">center</property>
+                        <property name="wrap">True</property>
                         <attributes>
                           <attribute name="weight" value="bold"/>
                         </attributes>
