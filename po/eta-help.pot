@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-08-01 18:53+0300\n"
+"POT-Creation-Date: 2025-04-24 22:46+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -117,16 +117,16 @@ msgstr ""
 msgid "Your request is being sent. Please wait..."
 msgstr ""
 
-#: ui/MainWindow.glade:1260 src/MainWindow.py:63 src/MainWindow.py:192
+#: ui/MainWindow.glade:1261 src/MainWindow.py:63 src/MainWindow.py:192
 msgid "ETA Help"
 msgstr ""
 
-#: ui/MainWindow.glade:1308
+#: ui/MainWindow.glade:1309
 msgid "ETA Help."
 msgstr ""
 
 #. Name Surname <example@examplemail.com>
-#: ui/MainWindow.glade:1311
+#: ui/MainWindow.glade:1312
 msgid "translator-credits"
 msgstr ""
 
@@ -138,11 +138,11 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
-#: src/MainWindow.py:209 src/MainWindow.py:501
+#: src/MainWindow.py:209 src/MainWindow.py:502
 msgid "Hide App"
 msgstr ""
 
-#: src/MainWindow.py:211 src/MainWindow.py:498 src/MainWindow.py:515
+#: src/MainWindow.py:211 src/MainWindow.py:499 src/MainWindow.py:516
 msgid "Show App"
 msgstr ""
 
@@ -195,17 +195,19 @@ msgid "Invalid E-Mail"
 msgstr ""
 
 #: src/MainWindow.py:436
-msgid "Your request has been sent successfully."
+msgid ""
+"Your request has been forwarded to the relevant unit. You can follow the "
+"result of your request via e-mail."
 msgstr ""
 
-#: src/MainWindow.py:437
+#: src/MainWindow.py:438
 msgid "Home Page"
 msgstr ""
 
-#: src/MainWindow.py:441
+#: src/MainWindow.py:442
 msgid "Your request could not be sent."
 msgstr ""
 
-#: src/MainWindow.py:442
+#: src/MainWindow.py:443
 msgid "Try Again"
 msgstr ""
