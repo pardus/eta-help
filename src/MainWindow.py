@@ -433,7 +433,8 @@ class MainWindow(object):
         GLib.idle_add(self.ui_reportsplash_box.set_visible, False)
         GLib.idle_add(self.ui_reportdone_box.set_visible, True)
         if status and response and response["status"]:
-            self.ui_reportdone_label.set_text(_("Your request has been sent successfully."))
+            self.ui_reportdone_label.set_text(_("Your request has been forwarded to the relevant unit. "
+                                                "You can follow the result of your request via e-mail."))
             self.ui_reportdone_button.set_label(_("Home Page"))
             self.ui_reportdone_button.get_style_context().add_class("suggested-action")
             self.ui_reportdone_button.name = "success"
