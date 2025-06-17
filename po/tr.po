@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-04-24 22:46+0300\n"
-"PO-Revision-Date: 2025-04-24 22:47+0300\n"
+"PO-Revision-Date: 2025-06-17 11:34+0300\n"
 "Last-Translator: Fatih Altun <fatih.altun@pardus.org.tr>\n"
 "Language-Team: Turkish <dev@pardus.org.tr>\n"
 "Language: tr\n"
@@ -174,7 +174,7 @@ msgstr "JPG/JPEG dosyaları"
 
 #: src/MainWindow.py:378
 msgid "ETAP Bug Report"
-msgstr "ETAP Hata Raposu"
+msgstr "ETAP Hata Raporu"
 
 #: src/MainWindow.py:380
 msgid "ETAP Suggestion"
