@@ -55,8 +55,8 @@ class MainWindow(object):
         self.define_variables()
         self.main_window.set_application(application)
 
-        self.user_settings()
-        self.set_autostart()
+        # self.user_settings()
+        # self.set_autostart()
         # self.init_indicator()
         self.init_ui()
 
