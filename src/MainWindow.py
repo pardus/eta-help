@@ -57,7 +57,7 @@ class MainWindow(object):
 
         self.user_settings()
         self.set_autostart()
-        self.init_indicator()
+        # self.init_indicator()
         self.init_ui()
 
         self.about_dialog.set_program_name(_("ETA Help"))
@@ -98,7 +98,7 @@ class MainWindow(object):
             self.main_window.set_visible(True)
             self.main_window.show_all()
 
-        self.set_indicator()
+        # self.set_indicator()
 
         self.last_init_ui()
 
@@ -511,12 +511,12 @@ class MainWindow(object):
         self.about_dialog.run()
         self.about_dialog.hide()
 
-    def on_ui_main_window_delete_event(self, widget, event):
-        self.main_window.hide()
-        self.item_sh_app.set_label(_("Show App"))
-        return True
-
-    def on_ui_main_window_destroy(self, widget, event):
-        if self.about_dialog.is_visible():
-            self.about_dialog.hide()
-        self.main_window.get_application().quit()
+    # def on_ui_main_window_delete_event(self, widget, event):
+    #     self.main_window.hide()
+    #     self.item_sh_app.set_label(_("Show App"))
+    #     return True
+    #
+    # def on_ui_main_window_destroy(self, widget, event):
+    #     if self.about_dialog.is_visible():
+    #         self.about_dialog.hide()
+    #     self.main_window.get_application().quit()
