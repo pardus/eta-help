@@ -1,3 +1,10 @@
+eta-help (0.0.7) unstable; urgency=medium
+
+  * Disable tray icon
+  * Disable autostart
+
+ -- Fatih Altun <fatih.altun@pardus.org.tr>  Wed, 06 Aug 2025 14:34:32 +0300
+
 eta-help (0.0.6) unstable; urgency=medium
 
   * Update button background-color
