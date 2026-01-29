@@ -484,7 +484,7 @@ class MainWindow(object):
         webbrowser.open("https://gonullu.pardus.org.tr/katki-sagla")
 
     def on_ui_faq_button_clicked(self, button):
-        webbrowser.open("https://etap.org.tr/belge/etap23-sss.pdf")
+        webbrowser.open("https://rehber.etap.org.tr")
 
     def on_ui_docs_button_clicked(self, button):
         webbrowser.open("https://belge.pardus.org.tr")
