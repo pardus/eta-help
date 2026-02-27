@@ -1,3 +1,9 @@
+eta-help (0.0.9) unstable; urgency=medium
+
+  * Update forum link
+
+ -- Fatih Altun <fatih.altun@pardus.org.tr>  Fri, 27 Feb 2026 09:12:56 +0300
+
 eta-help (0.0.8) unstable; urgency=medium
 
   * Update faq
