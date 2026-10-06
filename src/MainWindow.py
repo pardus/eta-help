@@ -303,16 +303,7 @@ class MainWindow(object):
         self.ui_addpicinfo_label.set_visible(len(self.pictures) == 0)
 
     def on_ui_bugreport_button_clicked(self, button):
-        if button.get_name() == "bug":
-            self.ui_main_stack.set_visible_child_name("report")
-            self.ui_bugreport_radiobutton.set_active(True)
-
-        elif button.get_name() == "suggest":
-            self.ui_main_stack.set_visible_child_name("report")
-            self.ui_suggestion_radiobutton.set_active(True)
-
-        self.ui_menuback_button.set_sensitive(True)
-        self.ui_distro_entry.set_text("{}".format(self.user_distro_full))
+        webbrowser.open("https://fatihpys.eba.gov.tr")
 
     def on_ui_selectpicture_button_clicked(self, button):
         file_chooser = Gtk.FileChooserDialog(title=_("Select Image(s)"), parent=self.main_window,
