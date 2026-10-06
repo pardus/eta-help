@@ -169,6 +169,7 @@ class MainWindow(object):
 
     def last_init_ui(self):
         self.ui_sendreportinfo_label.set_visible(False)
+        self.ui_menuback_button.set_visible(False)
 
     def get_current_desktop(self):
         if "XDG_CURRENT_DESKTOP" in os.environ:
