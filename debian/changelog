@@ -1,3 +1,10 @@
+eta-help (0.1.1) unstable; urgency=medium
+
+  * Use fatihpys for report and suggestions, rm unnecessary funcs
+  * Update translations
+
+ -- Fatih Altun <fatih.altun@pardus.org.tr>  Mon, 19 Oct 2026 17:19:19 +0300
+
 eta-help (0.1.0) unstable; urgency=medium
 
   * Use fatihpys for report and suggestions
