@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-29 11:54+0300\n"
+"POT-Creation-Date: 2026-10-19 14:32+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,201 +17,75 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ui/MainWindow.glade:141
-msgid "<span size='x-large'><b>Forum</b></span>"
+#: ui/MainWindow.glade:140
+msgid "<span size='x-large'><b>Pardus ETAP Forum</b></span>"
 msgstr ""
 
-#: ui/MainWindow.glade:154
+#: ui/MainWindow.glade:153
 msgid "Discuss and share"
 msgstr ""
 
 #: ui/MainWindow.glade:216
-msgid "<span size='x-large'><b>Bug Report</b></span>"
+msgid "<span size='x-large'><b>Report Bug / Suggestion</b></span>"
 msgstr ""
 
 #: ui/MainWindow.glade:229
-msgid "Report any bugs you find"
+msgid "Report bugs or make suggestions"
 msgstr ""
 
-#: ui/MainWindow.glade:291
-msgid "<span size='x-large'><b>Suggestions</b></span>"
-msgstr ""
-
-#: ui/MainWindow.glade:304
-msgid "Make suggestions"
-msgstr ""
-
-#: ui/MainWindow.glade:351
+#: ui/MainWindow.glade:276
 msgid "<span size='x-large'><b>Sources</b></span>"
 msgstr ""
 
-#: ui/MainWindow.glade:384
+#: ui/MainWindow.glade:309
 msgid ""
 "Guide\n"
 "Frequently Asked Questions"
 msgstr ""
 
-#: ui/MainWindow.glade:436
+#: ui/MainWindow.glade:361
 msgid ""
 "Knowledge Base\n"
 "Documentation"
 msgstr ""
 
-#: ui/MainWindow.glade:488
+#: ui/MainWindow.glade:413
 msgid "Distance Learning"
 msgstr ""
 
-#: ui/MainWindow.glade:568
+#: ui/MainWindow.glade:493
 msgid "<span size='large'><b>Contribute</b></span>"
 msgstr ""
 
-#: ui/MainWindow.glade:614
+#: ui/MainWindow.glade:539
 msgid "<span size='large'><b>Community News</b></span>"
 msgstr ""
 
-#: ui/MainWindow.glade:658
-msgid "Send Feedback"
-msgstr ""
-
-#: ui/MainWindow.glade:680
-msgid "Type"
-msgstr ""
-
-#: ui/MainWindow.glade:701
-msgid "Suggestion"
-msgstr ""
-
-#: ui/MainWindow.glade:717
-msgid "Bug Report"
-msgstr ""
-
-#: ui/MainWindow.glade:756
-msgid "Title"
-msgstr ""
-
-#: ui/MainWindow.glade:800
-msgid "Content"
-msgstr ""
-
-#: ui/MainWindow.glade:865
-msgid "E-Mail"
-msgstr ""
-
-#: ui/MainWindow.glade:911
-msgid "Version"
-msgstr ""
-
-#: ui/MainWindow.glade:956
-msgid "Pictures"
-msgstr ""
-
-#: ui/MainWindow.glade:1002
-msgid "You can add up to 3 pictures. Maximum picture size: 10 MiB."
-msgstr ""
-
-#: ui/MainWindow.glade:1063 src/MainWindow.py:320
-msgid "Cancel"
-msgstr ""
-
-#: ui/MainWindow.glade:1077
-msgid "Send"
-msgstr ""
-
-#: ui/MainWindow.glade:1141
-msgid "Your request is being sent. Please wait..."
-msgstr ""
-
-#: ui/MainWindow.glade:1266 src/MainWindow.py:63 src/MainWindow.py:192
+#: ui/MainWindow.glade:625 src/MainWindow.py:60 src/MainWindow.py:132
 msgid "ETA Help"
 msgstr ""
 
-#: ui/MainWindow.glade:1314
+#: ui/MainWindow.glade:657
 msgid "ETA Help."
 msgstr ""
 
 #. Name Surname <example@examplemail.com>
-#: ui/MainWindow.glade:1317
+#: ui/MainWindow.glade:660
 msgid "translator-credits"
 msgstr ""
 
-#: src/MainWindow.py:67
+#: src/MainWindow.py:64
 msgid "About ETA Help"
 msgstr ""
 
-#: src/MainWindow.py:198
+#: src/MainWindow.py:138
 msgid "Quit"
 msgstr ""
 
-#: src/MainWindow.py:209 src/MainWindow.py:502
+#: src/MainWindow.py:149 src/MainWindow.py:184
 msgid "Hide App"
 msgstr ""
 
-#: src/MainWindow.py:211 src/MainWindow.py:499
+#: src/MainWindow.py:151 src/MainWindow.py:181
 msgid "Show App"
-msgstr ""
-
-#: src/MainWindow.py:244 src/MainWindow.py:248 src/MainWindow.py:256
-msgid "Error"
-msgstr ""
-
-#: src/MainWindow.py:318
-msgid "Select Image(s)"
-msgstr ""
-
-#: src/MainWindow.py:321
-msgid "Open"
-msgstr ""
-
-#: src/MainWindow.py:325
-msgid "All supported files"
-msgstr ""
-
-#: src/MainWindow.py:331
-msgid "PNG files"
-msgstr ""
-
-#: src/MainWindow.py:335
-msgid "JPG/JPEG files"
-msgstr ""
-
-#: src/MainWindow.py:378
-msgid "ETAP Bug Report"
-msgstr ""
-
-#: src/MainWindow.py:380
-msgid "ETAP Suggestion"
-msgstr ""
-
-#: src/MainWindow.py:389
-msgid "Title is empty"
-msgstr ""
-
-#: src/MainWindow.py:393
-msgid "Content is empty"
-msgstr ""
-
-#: src/MainWindow.py:397
-msgid "E-Mail is empty"
-msgstr ""
-
-#: src/MainWindow.py:401
-msgid "Invalid E-Mail"
-msgstr ""
-
-#: src/MainWindow.py:436
-msgid ""
-"Your request has been forwarded to the relevant unit. You can follow the "
-"result of your request via e-mail."
-msgstr ""
-
-#: src/MainWindow.py:438
-msgid "Home Page"
-msgstr ""
-
-#: src/MainWindow.py:442
-msgid "Your request could not be sent."
-msgstr ""
-
-#: src/MainWindow.py:443
-msgid "Try Again"
 msgstr ""
