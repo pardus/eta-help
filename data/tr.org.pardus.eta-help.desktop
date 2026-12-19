@@ -1,7 +1,9 @@
 [Desktop Entry]
 Name=ETA Help
+Name[pt]=Ajuda ETA
 Name[tr]=ETA Yardım
 Comment=Sends your help message and screenshot
+Comment[pt]=Envia a sua mensagem de ajuda e a captura de ecrã
 Comment[tr]=Yardım mesajınızı ve ekran resminizi gönderir
 Exec=eta-help
 Icon=eta-help
@@ -10,4 +12,5 @@ Type=Application
 Categories=GTK;Utility;
 StartupNotify=true
 Keywords=help;fault;problem;issue;bug;request;
+Keywords[pt]=falha;problema;questão;erro;pedido;
 Keywords[tr]=yardım;arıza;problem;sorun;hata;talep;

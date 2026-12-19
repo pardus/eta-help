@@ -1,0 +1,96 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-19 14:32+0300\n"
+"PO-Revision-Date: 2026-12-19 18:24+0000\n"
+"Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>\n"
+"Language-Team: \n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.10\n"
+
+#: ui/MainWindow.glade:140
+msgid "<span size='x-large'><b>Pardus ETAP Forum</b></span>"
+msgstr "<span size='x-large'><b>Fórum Pardus ETAP</b></span>"
+
+#: ui/MainWindow.glade:153
+msgid "Discuss and share"
+msgstr "Discutir e partilhar"
+
+#: ui/MainWindow.glade:216
+msgid "<span size='x-large'><b>Report Bug / Suggestion</b></span>"
+msgstr "<span size='x-large'><b>Relatar um erro / Sugestão</b></span>"
+
+#: ui/MainWindow.glade:229
+msgid "Report bugs or make suggestions"
+msgstr "Comunicar erros ou apresentar sugestões"
+
+#: ui/MainWindow.glade:276
+msgid "<span size='x-large'><b>Sources</b></span>"
+msgstr "<span size='x-large'><b>Fontes</b></span>"
+
+#: ui/MainWindow.glade:309
+msgid ""
+"Guide\n"
+"Frequently Asked Questions"
+msgstr ""
+"Guia\n"
+"Perguntas frequentes"
+
+#: ui/MainWindow.glade:361
+msgid ""
+"Knowledge Base\n"
+"Documentation"
+msgstr ""
+"Base de conhecimento\n"
+"Documentação"
+
+#: ui/MainWindow.glade:413
+msgid "Distance Learning"
+msgstr "Ensino à distância"
+
+#: ui/MainWindow.glade:493
+msgid "<span size='large'><b>Contribute</b></span>"
+msgstr "<span size='large'><b>Contribuir</b></span>"
+
+#: ui/MainWindow.glade:539
+msgid "<span size='large'><b>Community News</b></span>"
+msgstr "<span size='large'><b>Notícias da Comunidade</b></span>"
+
+#: ui/MainWindow.glade:625 src/MainWindow.py:60 src/MainWindow.py:132
+msgid "ETA Help"
+msgstr "Ajuda ETA"
+
+#: ui/MainWindow.glade:657
+msgid "ETA Help."
+msgstr "Ajuda ETA."
+
+#. Name Surname <example@examplemail.com>
+#: ui/MainWindow.glade:660
+msgid "translator-credits"
+msgstr "Hugo Carvalho <hugokarvalho@hotmail.com>"
+
+#: src/MainWindow.py:64
+msgid "About ETA Help"
+msgstr "Acerca da Ajuda da ETA"
+
+#: src/MainWindow.py:138
+msgid "Quit"
+msgstr "Sair"
+
+#: src/MainWindow.py:149 src/MainWindow.py:184
+msgid "Hide App"
+msgstr "Ocultar aplicação"
+
+#: src/MainWindow.py:151 src/MainWindow.py:181
+msgid "Show App"
+msgstr "Mostrar aplicação"
